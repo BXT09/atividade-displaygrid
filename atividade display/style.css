@@ -1,0 +1,90 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: sans-serif;
+  padding: 20px;
+  background-color: #121212;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+h2 {
+  margin: 30px 0 10px;
+  width: 100%;
+  max-width: 450px;
+  font-size: 1rem;
+}
+
+/* Regra principal dos grids */
+[class^="grid-"] {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 120px; /* Garante que todos os blocos normais sejam quadrados perfeitos */
+  gap: 8px;
+  width: 100%;
+  max-width: 450px;
+}
+
+.item {
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 6px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+ 
+/* 2. Superior Meio: Item 1 ocupa 2 linhas na 1ª coluna */
+.grid-2 .i1 {
+  grid-column: 1;
+  grid-row: 1 / span 2;
+}
+.grid-2 .i7{
+  grid-column: 2 / span 2;
+
+}
+
+/* 3. Superior Direito: Item 1 ocupa as 3 colunas do topo */
+.grid-3 .i1 {
+  grid-column: 1 / span 3;
+}
+
+/* 4. Inferior Esquerdo: Item 1 (col 1) e Item 2 (col 2 no topo) ocupam 2 linhas cada */
+
+.grid-4 .i2 {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+}
+
+/* 5. Inferior Meio: Item 2 fica exatamente na coluna 2 ocupando 2 linhas de altura */
+.grid-5 .i2 {
+  grid-column: 2 / span 2;
+}
+  .grid-5 .i4 {
+  grid-row:span 2 ;
+}
+
+/* 6. Inferior Direito: Item 1 ocupa 3 linhas verticais na 1ª coluna */
+.grid-6 .i2{
+  grid-roW: span 3; 
+}
+.grid-6 .i3{
+  grid-row: span 3;
+}
+.grid-6 .i4{
+  grid-row:span 2;
+}
